@@ -1,0 +1,15 @@
+diff --git a/rigs/icmarine/icm710.c b/rigs/icmarine/icm710.c
+index 72be829..f51f0bd 100644
+--- a/rigs/icmarine/icm710.c
++++ b/rigs/icmarine/icm710.c
+@@ -643,7 +643,9 @@ int icm710_set_level(RIG *rig, vfo_t vfo, setting_t level, value_t val)
+         break;
+ 
+     case RIG_LEVEL_RFPOWER:
+-        value = (unsigned)(val.f * 2);
++        value = (unsigned)(val.f * 3.0 + 0.5);
++        if (value < 1) { value = 1; }
++        else if (value > 3) { value = 3; }
+         SNPRINTF(lvlbuf, sizeof(lvlbuf), "%u", value);
+         retval = icmarine_transaction(rig, CMD_RFPWR, lvlbuf, NULL);
+ 
